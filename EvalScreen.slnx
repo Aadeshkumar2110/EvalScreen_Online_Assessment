@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EvalScreen.API/EvalScreen.API.csproj" />
+  <Project Path="EvalScreen.Client/EvalScreen.Client.csproj" />
+</Solution>

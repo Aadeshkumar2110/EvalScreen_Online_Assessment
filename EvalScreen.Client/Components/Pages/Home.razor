@@ -1,0 +1,23 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+@inject NavigationManager Navigation
+
+<div class="container mt-5">
+
+    @if (!string.IsNullOrEmpty(UserName))
+    {
+        <h2>Welcome, @UserName!</h2>
+    }
+    else
+    {
+        <h2>Welcome to Online Assessment Portal</h2>
+    }
+
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "user")]
+    public string? UserName { get; set; }
+}

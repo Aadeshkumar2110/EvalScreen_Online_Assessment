@@ -1,0 +1,158 @@
+﻿@page "/register"
+@layout AuthLayout
+@using System.Text.Json
+@using EvalScreen.Client.Models.Dtos
+@using EvalScreen.Client.Services
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+
+<div class="container">
+    <div class="">
+        <div class="row">
+            <div class="col-md-3 col-sm-12"></div>
+            <div class="col-md-6 col-sm-12 border border-2 rounded-3 p-4">
+                <div>
+                    <h3>Create your account</h3>
+                    <p>Create your account to get started.</p>
+                </div>
+                @if (!string.IsNullOrEmpty(SuccessMessage))
+                {
+                    <div class="alert alert-success">
+                        @SuccessMessage
+                    </div>
+                }
+                @if (!string.IsNullOrEmpty(ErrorMessage))
+                {
+                    <div class="alert alert-danger">
+                        @ErrorMessage
+                    </div>
+                }
+                <div>
+                    <EditForm Model="@registerModel" OnValidSubmit="@HandlerRegister">
+                        <DataAnnotationsValidator />
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">First Name</label><span class=" text-danger"> *</span>
+                                    <InputText @bind-Value="registerModel.FName" class="form-control mb-1" placeholder="Enter First Name..." />
+                                    <ValidationMessage style="font-size:12px;" For="@(() => registerModel.FName)" />
+                                </div>
+                                
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <InputText @bind-Value="registerModel.LName" class="form-control  mb-1" placeholder="Enter Last Name..." />
+                                    <ValidationMessage style="font-size:12px;" For="() => registerModel.LName" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Username</label><span class=" text-danger"> *</span>
+                            <InputText @bind-Value="registerModel.Username" class="form-control  mb-1" placeholder="Enter Username..." />
+                            <ValidationMessage style="font-size:12px;" For="() => registerModel.Username" />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Email</label><span class=" text-danger"> *</span>
+                            <InputText @bind-Value="registerModel.Email" type="Email" class="form-control  mb-1" placeholder="abc@gmail..." />
+                            <ValidationMessage style="font-size:12px;" For="() => registerModel.Email" />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Phone</label><span class=" text-danger"> *</span>
+                            <InputText @bind-Value="registerModel.PhoneNumber" class="form-control  mb-1" placeholder="9876543210" />
+                            <ValidationMessage style="font-size:12px;" For="() => registerModel.PhoneNumber" />
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Password</label><span class=" text-danger"> *</span>
+                                    <InputText @bind-Value="registerModel.Password" type="password" class="form-control mb-1" placeholder="Password" />
+                                    <ValidationMessage style="font-size:12px;" For="() => registerModel.Password" />
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group mb-3">
+                                    <label class="form-label">Confirm Password</label><span class=" text-danger"> *</span>
+                                    <InputText @bind-Value="registerModel.ConfirmPassword" type="password" class="form-control  mb-1" placeholder="Confirm Password" />
+                                    <ValidationMessage style="font-size:12px;" For="() => registerModel.ConfirmPassword" />
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group mb-3">
+                            <button type="submit" class="btn btn-primary w-100 " disabled="@IsLoading">
+                                @if (IsLoading)
+                                {
+                                    <span>Processing in...</span>
+                                }
+                                else
+                                {
+                                    <span>Register</span>
+                                }
+                            </button>
+                        </div>
+                        <div class="text-center mt-4">
+                            <span class="text-muted"> Already have an account? </span>
+                            <a href="/login" class="text-decoration-none fw-semibold"> Login </a>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+
+    private RegisterDto registerModel { get; set; } = new();
+    private string SuccessMessage = string.Empty;
+    private string ErrorMessage = string.Empty;
+    private bool IsLoading = false;
+
+
+    private async Task HandlerRegister()
+    {
+        SuccessMessage = string.Empty;
+        ErrorMessage = string.Empty;
+        IsLoading = true;
+        try
+        {
+            var response = await AuthService.RegisterAsync(registerModel);
+            var responseBody = await response.Content.ReadAsStringAsync();
+            var json = JsonDocument.Parse(responseBody);
+
+            if (response.IsSuccessStatusCode)
+            {
+                Navigation.NavigateTo("/login?registered=true");
+            }
+            else
+            {
+                if (json.RootElement.TryGetProperty("message", out var message))
+                {
+                    ErrorMessage = message.GetString() ?? "Registration failed.";
+                }
+                else if (json.RootElement.TryGetProperty("errors", out var errors))
+                {
+                    ErrorMessage = string.Join(" ", errors.EnumerateArray().Select(x => x.GetString()));
+                }
+                else
+                {
+                    ErrorMessage = "Registration failed. Please try again.";
+                }
+            }
+        }
+        catch (HttpRequestException)
+        {
+            ErrorMessage = "Unable to connect to the API. Please try again.";
+        }
+        catch (Exception)
+        {
+            ErrorMessage = "Something went wrong. Please try again.";
+        }
+        finally
+        {
+            IsLoading = false;
+        }
+    }
+}
