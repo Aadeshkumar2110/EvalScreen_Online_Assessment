@@ -1,30 +1,243 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using Microsoft.AspNetCore.Components.Authorization
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm border-bottom sticky-top">
+
     <div class="container-fluid">
-        <a class="navbar-brand" href="">EvalScreen.Client</a>
+
+     <div class="container d-flex"> 
+        
+         <NavLink class="navbar-brand fw-bold fs-4" href="/" Match="NavLinkMatch.All">
+            <i class="bi bi-mortarboard-fill text-warning me-2"></i> EvalScreen
+        </NavLink>
+
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#evalScreenNavbar"  aria-controls="evalScreenNavbar"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="evalScreenNavbar">
+             <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <AuthorizeView> 
+                            <NotAuthorized>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/" Match="NavLinkMatch.All">
+                                        <i class="bi bi-house-door me-1"></i>
+                                        Home
+                                    </NavLink>
+                                </li>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/about" >
+                                        <i class="bi bi-house-door me-1"></i>
+                                        About
+                                    </NavLink>
+                                </li>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/feature">
+                                        <i class="bi bi-house-door me-1"></i>
+                                        Features
+                                    </NavLink>
+                                </li>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/contactus" >
+                                        <i class="bi bi-house-door me-1"></i>
+                                        Contact us
+                                    </NavLink>
+                                </li>
+                            </NotAuthorized>
+                      <Authorized Context="auth">
+                        <AuthorizeView Roles="SuperAdmin">
+                            <Authorized>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/superadmin/dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i>
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-buildings me-1"></i>
+                                        Organizations
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-credit-card me-1"></i>
+                                        Subscriptions
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-people me-1"></i>
+                                        Users
+                                    </NavLink>
+                                </li>
+                            </Authorized>
+
+                        </AuthorizeView>
+
+                      
+                        <AuthorizeView Roles="Admin">
+                            <Authorized>
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/admin/dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i>
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-person-badge me-1"></i>
+                                        Managers
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-journal-check me-1"></i>
+                                        Assessments
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-people me-1"></i>
+                                        Candidates
+                                    </NavLink>
+                                </li>
+
+                            </Authorized>
+
+                        </AuthorizeView>
+
+                      
+                        <AuthorizeView Roles="Manager">
+                            <Authorized>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="/manager/dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i>
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-journal-check me-1"></i>
+                                        Assessments
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-people me-1"></i>
+                                        Candidates
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-bar-chart me-1"></i>
+                                        Results
+                                    </NavLink>
+                                </li>
+
+                            </Authorized>
+
+                        </AuthorizeView>
+
+                       
+                        <AuthorizeView Roles="Candidate">
+                            <Authorized>
+
+                                <li class="nav-item">
+                                        <NavLink class="nav-link px-3" href="/memeber/dashboard">
+                                        <i class="bi bi-speedometer2 me-1"></i>
+                                        Dashboard
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-file-earmark-text me-1"></i>
+                                        My Assessments
+                                    </NavLink>
+                                </li>
+
+                                <li class="nav-item">
+                                    <NavLink class="nav-link px-3" href="#">
+                                        <i class="bi bi-award me-1"></i>
+                                        My Results
+                                    </NavLink>
+                                </li>
+
+                            </Authorized>
+                        </AuthorizeView>
+                    </Authorized>
+                </AuthorizeView>
+
+            </ul>
+
+            <!-- Right Navigation -->
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <AuthorizeView>
+
+                    <Authorized Context="auth">
+
+                        <li class="nav-item dropdown">
+
+                            <button class="nav-link dropdown-toggle border-0 bg-transparent"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+
+                                <i class="bi bi-person-circle fs-5 me-1"></i>
+
+                                @auth.User.Identity?.Name
+
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+
+                                <li>
+                                    <NavLink class="dropdown-item" href="#">
+                                        <i class="bi bi-person me-2"></i>
+                                        My Profile
+                                    </NavLink>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+
+                                <li>
+                                    <NavLink class="dropdown-item text-danger" href="/logout">
+                                        <i class="bi bi-box-arrow-right me-2"></i>
+                                        Logout
+                                    </NavLink>
+                                </li>
+                            </ul>
+                        </li>
+                    </Authorized>
+                    <NotAuthorized>
+
+                        <li class="nav-item">
+
+                            <NavLink class="nav-link px-3" href="/login">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>
+                                Login
+                            </NavLink>
+
+                        </li>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </ul>
+        </div>
     </div>
-</div>
-
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
-
+    </div>
+</nav>
