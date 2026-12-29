@@ -1,4 +1,5 @@
 ﻿using EvalScreen.Client.Models.Dtos;
+using System.Net.Http.Headers;
 
 namespace EvalScreen.Client.Services
 {
@@ -21,6 +22,15 @@ namespace EvalScreen.Client.Services
         {
             var response = await _httpClient.PostAsJsonAsync("api/Auth/login", model);
             return response;
+        }
+        public void SetBearerToken(string token)
+        {
+            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(token);
+        }
+
+        public void ClearBearerToken()
+        {
+            _httpClient.DefaultRequestHeaders.Authorization = null;
         }
 
     }

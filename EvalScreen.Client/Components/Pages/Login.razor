@@ -5,6 +5,8 @@
 @layout AuthLayout
 @inject AuthService AuthService 
 @inject NavigationManager Navigation 
+@inject CustomAuthenticationStateProvider AuthStateProvider
+
 
 <div class="container">
     <div class="">
@@ -95,13 +97,25 @@
             var json = JsonDocument.Parse(responseBody);
 
             if (response.IsSuccessStatusCode)
-            {
-                SuccessMessage = "Login Successfully.";
+            {            
                 if(json.RootElement.TryGetProperty("token", out var token))
                 {
                     var jwtToken = token.GetString();
+                    if (string.IsNullOrWhiteSpace(jwtToken))
+                    {
+                        ErrorMessage = "Token not received from API.";
+                        return;
+                    }
+                    AuthService.SetBearerToken(jwtToken);
+
+                    AuthStateProvider.MarkUserAsAuthenticated(jwtToken);
+
+                    Navigation.NavigateTo("/");
                 }
-                Navigation.NavigateTo("/?user=" + Uri.EscapeDataString(loginModel.Email));
+                else
+                {
+                    ErrorMessage = "Token not found in API response.";
+                }
             }
             else
             {
@@ -124,9 +138,9 @@
         {
             ErrorMessage = "Invalid response received from the API.";
         }
-        catch (Exception)
+        catch (Exception )
         {
-            ErrorMessage = "Something went wrong. Please try again.";
+            ErrorMessage = "Somthing Went wrong.";
         }
         finally
         {

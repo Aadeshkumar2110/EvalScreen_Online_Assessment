@@ -49,11 +49,18 @@ namespace EvalScreen.API.Controllers
                 var result = await _userManager.CreateAsync(user, model.Password);
                 if (result.Succeeded)
                 {
+                    var roleResult = await _userManager.AddToRoleAsync(user, "Admin");
+                    if (!roleResult.Succeeded)
+                    {
+                        await _userManager.DeleteAsync(user);
+                        return BadRequest(roleResult.Errors);
+                    }
                     return Ok(new 
                     {
                         Message = "User Successfully Register." ,
                         UserId = user.Id,
-                        Email = user.Email
+                        Email = user.Email,
+                        role="Admin"
                     });
                 }
                 return BadRequest(new { Errors = result.Errors.Select(x => x.Description) });
