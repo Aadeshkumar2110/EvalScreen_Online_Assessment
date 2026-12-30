@@ -1,9 +1,45 @@
-﻿@page "/superadmin/dashboard"
+﻿
+@page "/superadmin/dashboard"
 @using Microsoft.AspNetCore.Authorization
 @attribute [Authorize(Roles = "SuperAdmin")]
 
-<h3>Dashboard</h3>
+<PageTitle>Super Admin Dashboard | EvalScreen</PageTitle>
+
+<div class="superadmin-dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <h2>Welcome back, Super Admin!</h2>
+            <p>Here's what's happening with your platform today.</p>
+        </div>
+
+        <button class="btn btn-primary" @onclick="OpenOrganizationPop">
+            <i class="fa-solid fa-plus"></i>
+             Add Organization
+        </button>
+    </div>
+</div>
+
+
+@if (IsAddOrganization)
+{
+    <div class="popup-overlay" @onclick="CloseOrganizationPop">
+
+        <AddOrganization Onclose="CloseOrganizationPop" />
+    </div>
+}
 
 @code {
+
+    private bool IsAddOrganization = false;
+
+    public void OpenOrganizationPop()
+    {
+        IsAddOrganization = true;
+    }
+    public void CloseOrganizationPop()
+    {
+        IsAddOrganization = false;
+    }
 
 }

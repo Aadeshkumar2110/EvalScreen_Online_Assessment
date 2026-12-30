@@ -106,11 +106,28 @@
                         ErrorMessage = "Token not received from API.";
                         return;
                     }
-                    AuthService.SetBearerToken(jwtToken);
+                    await AuthService.SaveTokenAsync( jwtToken, loginModel.RememberMe );
 
                     AuthStateProvider.MarkUserAsAuthenticated(jwtToken);
+                    var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+                    var user = authState.User;
 
-                    Navigation.NavigateTo("/");
+                    if (user.IsInRole("SuperAdmin"))
+                    {
+                        Navigation.NavigateTo("/superadmin/dashboard");
+                    }
+                    else if (user.IsInRole("Admin"))
+                    {
+                        Navigation.NavigateTo("/admin/dashboard");
+                    }
+                    else if (user.IsInRole("Manager"))
+                    {
+                        Navigation.NavigateTo("/manager/dashboard");
+                    }
+                    else if (user.IsInRole("Candidate"))
+                    {
+                        Navigation.NavigateTo("/memeber/dashboard");
+                    }
                 }
                 else
                 {
