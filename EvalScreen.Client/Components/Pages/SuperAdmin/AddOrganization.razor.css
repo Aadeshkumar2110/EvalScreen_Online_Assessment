@@ -1,0 +1,40 @@
+﻿.popup-content {
+    width: 100%;
+    max-width: 450px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    
+}
+.popup-header h4 {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.close-btn {
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border: none;
+    border-radius: 6px;
+    padding: 7px 10px;
+}
+
+.popup-body {
+    padding: 25px 20px;
+    color: var(--text-secondary);
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 15px 20px;
+/*    border-top: 1px solid var(--border-color);*/
+}

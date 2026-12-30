@@ -1,0 +1,27 @@
+﻿
+
+
+
+<div class="popup-content" @onclick:stopPropagation="true">
+            
+    <div class="popup-header">
+        <h4>Add Organization</h4>
+
+        <button class="close-btn"   @onclick="OnClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="popup-body">
+        <p>Organization popup is working successfully!</p>
+    </div>
+
+    <div class="popup-footer">
+        <button class="btn btn-light" @onclick="OnClose"> Close </button>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public EventCallback OnClose{ get; set; }
+}

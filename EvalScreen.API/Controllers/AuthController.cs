@@ -29,19 +29,19 @@ namespace EvalScreen.API.Controllers
                 {
                     return BadRequest(new { Message = "Email already exists. " });
                 }
-
-                var isUserExists = await _userManager.FindByNameAsync(model.Username);
+                var username = model.Email.Split('@')[0];
+                var isUserExists = await _userManager.FindByNameAsync(username);
 
                 if (isUserExists != null)
                 {
                     return BadRequest(new { Message = "Username already exists." });
                 }
-
+             
                 var user = new ApplicationUser
                 {
                     FName = model.FName,
                     LName = model.LName,
-                    UserName = model.Username,
+                    UserName = username,
                     Email= model.Email,
                     PhoneNumber= model.PhoneNumber,
                    
